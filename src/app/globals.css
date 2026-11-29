@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf7f1;
+  --color-paper: #fffdfa;
+  --color-beige: #f1e8db;
+  --color-sand: #e0d1bd;
+  --color-brown: #45322a;
+  --color-cocoa: #75594a;
+  --color-rose: #ecd2cc;
+  --color-blush: #f7e8e4;
+  --color-clay: #9e5449;
+  --color-clay-dark: #82433a;
+  --color-sage: #5f6f52;
+
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  --shadow-soft: 0 18px 40px -24px rgb(69 50 42 / 0.35);
+}
+
+@layer base {
+  body {
+    background: var(--color-cream);
+    color: var(--color-brown);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    /* lange deutsche Wörter auf schmalen Bildschirmen trennen */
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 40rem) {
+    h1, h2, h3 { hyphens: auto; }
+  }
+  ::selection { background: var(--color-rose); }
+  :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 3px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  /* Bedienelemente lassen sich nicht versehentlich markieren – Texte und Felder bleiben markierbar */
+  nav, button, summary, .btn-primary, .btn-dark, .btn-outline, .btn-quiet, .btn-danger, .btn, .chip {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* als @utility, damit die Button-Varianten darauf aufbauen können */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-clay; }
+
+  .btn-primary { @apply btn bg-clay text-white hover:bg-clay-dark; }
+  .btn-dark { @apply btn bg-brown text-cream hover:bg-cocoa; }
+  .btn-outline { @apply btn border border-sand bg-paper text-brown hover:border-cocoa; }
+  .btn-quiet { @apply btn px-4 text-cocoa hover:bg-beige hover:text-brown; }
+  .btn-danger { @apply btn px-4 text-clay-dark hover:bg-blush; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-brown; }
+  .hint { @apply mt-1.5 text-sm text-cocoa; }
+  .input { @apply w-full rounded-xl border border-sand bg-paper px-4 py-2.5 text-base text-brown placeholder:text-cocoa/50 focus:border-clay focus:outline-none focus:ring-2 focus:ring-rose; }
+  .panel { @apply rounded-3xl border border-sand/70 bg-paper p-5 sm:p-7; }
+  .chip { @apply inline-flex min-h-9 items-center rounded-full border border-sand bg-paper px-4 text-sm font-medium text-cocoa transition-colors hover:border-cocoa hover:text-brown; }
+  .chip-active { @apply border-brown bg-brown text-cream hover:text-cream; }
+  .link { @apply font-semibold text-clay underline decoration-rose underline-offset-4 hover:decoration-clay; }
+
+  /* Fließtext der Artikel – gilt auch im Editor, damit er wie die Website aussieht */
+  .prose-magazine { @apply text-[1.075rem] leading-[1.8] text-brown; }
+  .prose-magazine > * + * { margin-top: 1.1em; }
+  .prose-magazine h2 { @apply text-3xl leading-tight; margin-top: 1.9em; }
+  .prose-magazine h3 { @apply text-2xl leading-snug; margin-top: 1.6em; }
+  .prose-magazine > :first-child { margin-top: 0; }
+  .prose-magazine ul { @apply list-disc pl-6 marker:text-clay; }
+  .prose-magazine ol { @apply list-decimal pl-6 marker:text-clay; }
+  .prose-magazine li + li { margin-top: 0.4em; }
+  .prose-magazine a { @apply text-clay underline underline-offset-4; }
+  .prose-magazine blockquote { @apply border-l-2 border-clay pl-5 font-serif text-xl italic text-cocoa; }
+  .prose-magazine hr { @apply mx-auto w-24 border-sand; }
+
+  .fade-in { animation: fade-in 0.6s ease both; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

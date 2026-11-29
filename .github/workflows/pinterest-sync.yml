@@ -1,0 +1,30 @@
+# Sucht alle 30 Minuten nach neuen Pins.
+# Benötigte Repository-Secrets (Settings -> Secrets and variables -> Actions):
+#   SITE_URL     z. B. https://www.deine-domain.de
+#   CRON_SECRET  derselbe Wert wie beim Hoster
+name: Pinterest-Abruf
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Website nach neuen Pins suchen lassen
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "SITE_URL/CRON_SECRET noch nicht hinterlegt - nichts zu tun."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 90 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${SITE_URL%/}/api/cron/pinterest-sync"
