@@ -11,7 +11,7 @@ Die Live-Schaltung selbst wurde noch nicht durchgeführt. Klickwege bei den Anbi
 |---|---|---|
 | **Vercel** + Supabase | Supabase | Der kostenlose Vercel-Tarif „Hobby“ ist nur für nicht-kommerzielle Projekte. Für eine Affiliate-Website braucht es den bezahlten Tarif. |
 | **Netlify** oder ähnlich + Supabase | Supabase | Nutzungsbedingungen und Grenzen des Tarifs vorher prüfen. |
-| **Eigener Server** mit fester Festplatte | ohne Supabase möglich (Ordner `data/`) | `npm run build`, `npm start`. Den Ordner `data/` regelmäßig sichern. |
+| **Eigener Server** (Debian/Ubuntu) | PostgreSQL und Bilder auf dem Server | Fertige Einrichtung per Skript: [SERVER.md](SERVER.md). Abschnitte 1–3 hier entfallen dann. |
 
 ## 1. Supabase (Datenbank und Bilder)
 

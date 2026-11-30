@@ -3,7 +3,8 @@
 Lifestyle-Magazin mit Pinterest-Anbindung und Affiliate-Produktkarten.
 
 - **Für den Alltag:** [docs/ANLEITUNG.md](docs/ANLEITUNG.md) – Beiträge bearbeiten und veröffentlichen
-- **Für die Einrichtung:** [docs/ZUGANGSDATEN.md](docs/ZUGANGSDATEN.md) – Live-Schaltung und Zugangsdaten
+- **Eigener Server:** [docs/SERVER.md](docs/SERVER.md) – Website auf die Domain bringen
+- **Zugangsdaten:** [docs/ZUGANGSDATEN.md](docs/ZUGANGSDATEN.md) – optionale Dienste (Pinterest-API, Newsletter)
 
 ## Lokal starten
 
