@@ -1,6 +1,7 @@
 "use server";
 
 import { confirmSubscriber, newsletterAvailable, removeSubscriber, subscribe } from "@/lib/newsletter";
+import { limitReached, recordAttempt } from "@/lib/ratelimit";
 import { emailSchema } from "@/lib/validation";
 import { redirect } from "next/navigation";
 
@@ -13,6 +14,11 @@ export async function subscribeAction(_: NewsletterState, form: FormData): Promi
   if (!form.get("consent")) return { ok: false, message: "Bitte stimme dem Erhalt des Newsletters zu." };
   const email = emailSchema.safeParse(String(form.get("email") ?? "").trim());
   if (!email.success) return { ok: false, message: "Bitte gib eine gültige E-Mail-Adresse ein." };
+  // höchstens 3 Anmeldungen pro Stunde und Anschluss – verhindert, dass Fremde massenhaft Mails auslösen
+  if (await limitReached("newsletter", 3, 60)) {
+    return { ok: false, message: "Bitte versuche es in einer Stunde noch einmal." };
+  }
+  await recordAttempt("newsletter");
   try {
     await subscribe(email.data);
     return success;

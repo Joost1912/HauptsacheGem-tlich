@@ -1,10 +1,11 @@
 import "server-only";
 import { cache } from "react";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { query, queryOne } from "@/lib/db";
 import { hashPassword, randomToken, sha256, verifyPassword } from "@/lib/crypto";
 import { env } from "@/lib/env";
+import { limitReached, recordAttempt } from "@/lib/ratelimit";
 
 const COOKIE = "hg_admin";
 const SESSION_DAYS = 30;
@@ -72,19 +73,9 @@ export async function endSession(): Promise<void> {
 }
 
 export async function login(email: string, password: string): Promise<{ error?: string }> {
-  const h = await headers();
-  // Der letzte Eintrag stammt vom eigenen Webserver (Apache/Caddy) – die vorderen kann der Besucher fälschen.
-  const ip = h.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
-  const key = sha256(ip);
-  await query("DELETE FROM login_attempts WHERE created_at < now() - interval '15 minutes'");
-  const [{ count }] = await query<{ count: string }>(
-    "SELECT count(*) AS count FROM login_attempts WHERE key = $1",
-    [key],
-  );
-  if (Number(count) >= MAX_ATTEMPTS) {
+  if (await limitReached("login", MAX_ATTEMPTS, 15)) {
     return { error: "Zu viele Versuche. Bitte warte 15 Minuten." };
   }
-
   const user = await queryOne<{ id: number; password_hash: string }>(
     "SELECT id, password_hash FROM users WHERE email = $1",
     [email.trim().toLowerCase()],
@@ -93,7 +84,7 @@ export async function login(email: string, password: string): Promise<{ error?: 
   const dummy = `scrypt$${"0".repeat(32)}$${"0".repeat(128)}`;
   const ok = await verifyPassword(password, user?.password_hash ?? dummy);
   if (!user || !ok) {
-    await query("INSERT INTO login_attempts (key) VALUES ($1)", [key]);
+    await recordAttempt("login");
     return { error: "E-Mail oder Passwort stimmt nicht." };
   }
   await startSession(user.id);

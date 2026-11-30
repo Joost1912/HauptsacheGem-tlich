@@ -12,6 +12,7 @@ import { disconnect } from "@/lib/pinterest/api";
 import { syncPinterest } from "@/lib/pinterest/sync";
 import { createEmptyPost, deletePost, savePost, setPostStatus, type SaveIntent, type SaveResult } from "@/lib/posts";
 import { SETTING_DEFAULTS, setRaw, type SettingKey } from "@/lib/settings";
+import { limitReached, recordAttempt } from "@/lib/ratelimit";
 import { saveImage } from "@/lib/storage";
 import { slugify } from "@/lib/text";
 import { emailSchema, imagePath, postSchema, productSchema, zodMessages } from "@/lib/validation";
@@ -35,7 +36,11 @@ export async function setupAction(_: FormState, form: FormData): Promise<FormSta
   if (await hasAdmin()) return { ok: false, message: "Es gibt bereits ein Admin-Konto." };
   // Live-Betrieb: ohne den Einmal-Code aus den Server-Einstellungen geht nichts.
   if (env.setupToken) {
-    if (!safeEqual(str(form, "token"), env.setupToken)) return { ok: false, message: "Der Einrichtungs-Code stimmt nicht." };
+    if (await limitReached("setup", 10, 60)) return { ok: false, message: "Zu viele Versuche. Bitte warte eine Stunde." };
+    if (!safeEqual(str(form, "token"), env.setupToken)) {
+      await recordAttempt("setup");
+      return { ok: false, message: "Der Einrichtungs-Code stimmt nicht." };
+    }
   } else if (env.isProd && !/^https?:\/\/localhost(:\d+)?$/.test(env.siteUrl)) {
     return { ok: false, message: "Bitte zuerst die Umgebungsvariable SETUP_TOKEN beim Hoster setzen." };
   }

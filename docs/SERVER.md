@@ -77,6 +77,45 @@ Jede Nacht um 03:30 Uhr landen Datenbank und Bilder in `/var/backups/hauptsache-
 scp -r root@1.2.3.4:/var/backups/hauptsache-gemuetlich .
 ```
 
+## Sicherheit
+
+Die Website selbst ist abgesichert (verschlüsselte Passwörter, Sperre nach Fehlversuchen, geschützte
+Verwaltung, Sicherheits-Header, nur HTTPS). Der Server teilt sich aber alles mit den anderen Programmen darauf –
+deshalb lohnen sich diese Schritte:
+
+**1. Grundabsicherung** (automatische Sicherheitsupdates, Sperre gegen Passwort-Raten bei SSH,
+Übersicht offener Ports):
+
+```bash
+bash /opt/hauptsache-gemuetlich/deploy/haerten.sh
+```
+
+Tauchen in der Port-Übersicht z. B. `3306` (MariaDB) oder `3000` (PM2-App) mit `0.0.0.0` auf,
+sind diese Dienste aus dem Internet erreichbar. Das sollte für die jeweilige Anwendung geprüft werden.
+
+**2. SSH-Schlüssel statt Passwort.** In PowerShell auf deinem PC:
+
+```powershell
+ssh-keygen -t ed25519
+```
+
+```powershell
+type $env:USERPROFILE.sshid_ed25519.pub | ssh root@1.2.3.4 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+
+Dann ein **neues** Fenster öffnen und `ssh root@1.2.3.4` testen – es darf kein Passwort mehr gefragt werden.
+Erst wenn das klappt, auf dem Server die Passwort-Anmeldung abschalten (das alte Fenster offen lassen, bis es
+getestet ist):
+
+```bash
+echo "PasswordAuthentication no" > /etc/ssh/sshd_config.d/10-nur-schluessel.conf && systemctl reload ssh
+```
+
+Den Schlüssel (`.ssh`-Ordner im Benutzerordner) gut sichern – ohne ihn geht es nur noch über die
+Notfall-Konsole des Hosters.
+
+**3. Starkes Admin-Passwort** für die Website (mindestens 10 Zeichen, besser ein Passwort-Manager).
+
 ## Wo liegt was?
 
 | Was | Wo |
