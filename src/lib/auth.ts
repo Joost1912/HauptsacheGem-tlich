@@ -73,7 +73,8 @@ export async function endSession(): Promise<void> {
 
 export async function login(email: string, password: string): Promise<{ error?: string }> {
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  // Der letzte Eintrag stammt vom eigenen Webserver (Apache/Caddy) – die vorderen kann der Besucher fälschen.
+  const ip = h.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
   const key = sha256(ip);
   await query("DELETE FROM login_attempts WHERE created_at < now() - interval '15 minutes'");
   const [{ count }] = await query<{ count: string }>(
