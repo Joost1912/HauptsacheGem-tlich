@@ -30,6 +30,18 @@ export DEBIAN_FRONTEND=noninteractive
 
 step() { echo; echo "==> $*"; }
 
+# Kaputtes IPv6 lässt apt, certbot und Downloads hängen – dann IPv4 bevorzugen.
+prefer_ipv4_if_needed() {
+  local mirror="http://deb.debian.org/"
+  [[ "${ID:-}" == "ubuntu" ]] && mirror="http://archive.ubuntu.com/"
+  if [[ -f /etc/apt/apt.conf.d/99ipv4 ]] || curl -6 -fsS --max-time 8 -o /dev/null "$mirror" 2>/dev/null; then return; fi
+  if curl -4 -fsS --max-time 8 -o /dev/null "$mirror" 2>/dev/null; then
+    echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99ipv4
+    grep -q '^precedence ::ffff:0:0/96' /etc/gai.conf 2>/dev/null || echo 'precedence ::ffff:0:0/96  100' >> /etc/gai.conf
+    echo "IPv6 funktioniert auf diesem Server nicht richtig – nutze ab jetzt IPv4."
+  fi
+}
+
 # Welcher Webserver?
 if systemctl is-active --quiet nginx 2>/dev/null; then
   echo "Auf dem Server läuft nginx. Dafür ist dieses Skript nicht eingerichtet – bitte melden."
@@ -50,6 +62,7 @@ fi
 echo "Interner Port: $PORT"
 
 step "Systempakete"
+prefer_ipv4_if_needed
 apt-get update -q
 apt-get install -y -q ca-certificates curl gnupg git postgresql openssl
 

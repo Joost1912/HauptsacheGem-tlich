@@ -4,6 +4,20 @@
 set -euo pipefail
 if [[ $EUID -ne 0 ]]; then echo "Bitte als root ausführen."; exit 1; fi
 export DEBIAN_FRONTEND=noninteractive
+. /etc/os-release
+
+# Kaputtes IPv6 lässt apt, certbot und Downloads hängen – dann IPv4 bevorzugen.
+prefer_ipv4_if_needed() {
+  local mirror="http://deb.debian.org/"
+  [[ "${ID:-}" == "ubuntu" ]] && mirror="http://archive.ubuntu.com/"
+  if [[ -f /etc/apt/apt.conf.d/99ipv4 ]] || curl -6 -fsS --max-time 8 -o /dev/null "$mirror" 2>/dev/null; then return; fi
+  if curl -4 -fsS --max-time 8 -o /dev/null "$mirror" 2>/dev/null; then
+    echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99ipv4
+    grep -q '^precedence ::ffff:0:0/96' /etc/gai.conf 2>/dev/null || echo 'precedence ::ffff:0:0/96  100' >> /etc/gai.conf
+    echo "IPv6 funktioniert auf diesem Server nicht richtig – nutze ab jetzt IPv4."
+  fi
+}
+prefer_ipv4_if_needed
 
 echo "==> Sicherheitsupdates automatisch einspielen"
 apt-get update -q
