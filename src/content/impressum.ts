@@ -1,23 +1,27 @@
 /**
  * Angaben für Impressum, Datenschutzerklärung und Kontaktseite.
  *
- * Einfach den Text zwischen den Anführungszeichen ersetzen, speichern und neu veröffentlichen
- * (auf dem Server: bash /opt/hauptsache-gemuetlich/deploy/update.sh).
+ * Den Text immer ZWISCHEN die Anführungszeichen schreiben, z. B.  legal_owner: "Vorname Nachname",
+ * Danach neu veröffentlichen (auf dem Server: bash /opt/hauptsache-gemuetlich/deploy/update.sh).
  * Leere Felder ("") erscheinen auf der Website als rosa markierter Platzhalter.
  */
 export const IMPRESSUM = {
-  Bärbel Pünt
-  legal_business: "",
-  Bärbel Pünt
-  legal_owner: "",
-  Rüskau 1
-  legal_street: "",
-  48465, Schüttorf
-  legal_city: "",
-  baerbelpuent@gmx.de
-  legal_email: "",
-  Tube Hosting
-  legal_hosting: "",
-  ja
-  legal_amazon_partner: "",
+  /** Name des Kleingewerbes */
+  legal_business: "Bärbel Pünt",
+  /** Vor- und Nachname der Inhaberin */
+  legal_owner: "Bärbel Pünt",
+  /** Straße und Hausnummer */
+  legal_street: "Rüskau 1",
+  /** PLZ und Ort */
+  legal_city: "48465 Schüttorf",
+  /** Kontakt-E-Mail-Adresse */
+  legal_email: "baerbelpuent@gmx.de",
+  /** Telefonnummer (oder ein anderer schneller Kontaktweg) */
+  legal_phone: "",
+  /** Umsatzsteuer-ID – nur eintragen, falls vorhanden, sonst leer lassen */
+  legal_vat_id: "",
+  /** Hosting-Anbieter mit Anschrift, Serverstandort und Speicherdauer der Server-Protokolle */
+  legal_hosting: "Tube Hosting",
+  /** Teilnahme am Amazon-Partnerprogramm: "ja" oder "" (nein) */
+  legal_amazon_partner: "ja",
 };
