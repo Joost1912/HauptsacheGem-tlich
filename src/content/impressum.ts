@@ -6,22 +6,18 @@
  * Leere Felder ("") erscheinen auf der Website als rosa markierter Platzhalter.
  */
 export const IMPRESSUM = {
-  /** Name des Kleingewerbes, z. B. "Hauptsache gemütlich" */
+  Bärbel Pünt
   legal_business: "",
-  /** Vor- und Nachname der Inhaberin */
+  Bärbel Pünt
   legal_owner: "",
-  /** Straße und Hausnummer */
+  Rüskau 1
   legal_street: "",
-  /** PLZ und Ort */
+  48465, Schüttorf
   legal_city: "",
-  /** Kontakt-E-Mail-Adresse */
+  baerbelpuent@gmx.de
   legal_email: "",
-  /** Telefonnummer (oder ein anderer schneller Kontaktweg) */
-  legal_phone: "",
-  /** Umsatzsteuer-ID – nur eintragen, falls vorhanden, sonst leer lassen */
-  legal_vat_id: "",
-  /** Hosting-Anbieter mit Anschrift, Serverstandort und Speicherdauer der Server-Protokolle */
+  Tube Hosting
   legal_hosting: "",
-  /** Teilnahme am Amazon-Partnerprogramm: "ja" oder "" (nein) */
+  ja
   legal_amazon_partner: "",
 };
