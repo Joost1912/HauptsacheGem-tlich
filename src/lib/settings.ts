@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { IMPRESSUM } from "@/content/impressum";
 import { query } from "@/lib/db";
 
 export const SETTING_DEFAULTS = {
@@ -14,17 +15,12 @@ export const SETTING_DEFAULTS = {
   about_image: "",
   pinterest_profile: "https://de.pinterest.com/baepue1476/",
   pinterest_username: "baepue1476",
-  // Rechtliches – absichtlich leer, wird nie erfunden
-  legal_business: "",
-  legal_owner: "",
-  legal_street: "",
-  legal_city: "",
-  legal_email: "",
-  legal_phone: "",
-  legal_vat_id: "",
-  legal_hosting: "",
-  legal_amazon_partner: "",
+  // Rechtliches steht im Code: src/content/impressum.ts
+  ...IMPRESSUM,
 };
+
+/** Diese Angaben kommen immer aus src/content/impressum.ts, nie aus der Datenbank. */
+export const CODE_KEYS = new Set<string>(Object.keys(IMPRESSUM));
 
 export type SettingKey = keyof typeof SETTING_DEFAULTS;
 export type Settings = Record<SettingKey, string>;
@@ -33,7 +29,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
   const rows = await query<{ key: string; value: string }>("SELECT key, value FROM settings");
   const result: Settings = { ...SETTING_DEFAULTS };
   for (const row of rows) {
-    if (row.key in result) result[row.key as SettingKey] = row.value;
+    if (row.key in result && !CODE_KEYS.has(row.key)) result[row.key as SettingKey] = row.value;
   }
   return result;
 });

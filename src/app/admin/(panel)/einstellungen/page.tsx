@@ -51,24 +51,30 @@ export default async function SettingsPage() {
 
         <section className="panel space-y-4">
           <h2 className="text-2xl">Angaben für Impressum &amp; Datenschutz</h2>
-          <p className="hint">Leere Felder werden auf der Website als deutlich markierte Platzhalter angezeigt.</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {input("legal_business", "Name des Kleingewerbes")}
-            {input("legal_owner", "Vor- und Nachname")}
-            {input("legal_street", "Straße und Hausnummer")}
-            {input("legal_city", "PLZ und Ort")}
-            {input("legal_email", "Kontakt-E-Mail")}
-            {input("legal_phone", "Telefon")}
-            {input("legal_vat_id", "Umsatzsteuer-ID (nur falls vorhanden)")}
-            <div>
-              <label htmlFor="legal_amazon_partner" className="label">Teilnahme am Amazon-Partnerprogramm?</label>
-              <select id="legal_amazon_partner" name="legal_amazon_partner" defaultValue={s.legal_amazon_partner} className="input">
-                <option value="">Nein</option>
-                <option value="ja">Ja</option>
-              </select>
-            </div>
-          </div>
-          {input("legal_hosting", "Hosting-Anbieter (Name, Anschrift, Serverstandort, Speicherdauer)")}
+          <p className="hint">
+            Diese Angaben stehen im Code, in der Datei <code className="rounded bg-beige px-1">src/content/impressum.ts</code>.
+            Rosa markierte Felder sind noch leer.
+          </p>
+          <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+            {([
+              ["legal_business", "Name des Kleingewerbes"],
+              ["legal_owner", "Vor- und Nachname"],
+              ["legal_street", "Straße und Hausnummer"],
+              ["legal_city", "PLZ und Ort"],
+              ["legal_email", "Kontakt-E-Mail"],
+              ["legal_phone", "Telefon"],
+              ["legal_vat_id", "Umsatzsteuer-ID"],
+              ["legal_amazon_partner", "Amazon-Partnerprogramm"],
+              ["legal_hosting", "Hosting-Anbieter"],
+            ] as [SettingKey, string][]).map(([key, label]) => (
+              <div key={key}>
+                <dt className="font-semibold">{label}</dt>
+                <dd className={s[key] ? "text-cocoa" : "w-fit rounded bg-rose px-1"}>
+                  {key === "legal_amazon_partner" ? (s[key] === "ja" ? "Ja" : "Nein") : s[key] || "leer"}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <SubmitButton busy="Wird gespeichert …">Einstellungen speichern</SubmitButton>

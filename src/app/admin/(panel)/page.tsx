@@ -65,7 +65,7 @@ export default async function DashboardPage() {
       {(!settings.legal_owner || !settings.legal_email) && (
         <p className="mt-6 rounded-2xl bg-blush px-5 py-4 text-sm">
           <strong>Vor dem Livegang:</strong> Im Impressum stehen noch Platzhalter.{" "}
-          <Link href="/admin/einstellungen" className="link">Angaben jetzt eintragen</Link>
+          Die Angaben stehen in der Datei <code className="rounded bg-paper px-1">src/content/impressum.ts</code>.
         </p>
       )}
 

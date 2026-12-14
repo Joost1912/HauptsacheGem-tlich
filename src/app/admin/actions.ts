@@ -11,7 +11,7 @@ import { env } from "@/lib/env";
 import { disconnect } from "@/lib/pinterest/api";
 import { syncPinterest } from "@/lib/pinterest/sync";
 import { createEmptyPost, deletePost, savePost, setPostStatus, type SaveIntent, type SaveResult } from "@/lib/posts";
-import { SETTING_DEFAULTS, setRaw, type SettingKey } from "@/lib/settings";
+import { CODE_KEYS, SETTING_DEFAULTS, setRaw, type SettingKey } from "@/lib/settings";
 import { limitReached, recordAttempt } from "@/lib/ratelimit";
 import { saveImage } from "@/lib/storage";
 import { slugify } from "@/lib/text";
@@ -247,7 +247,7 @@ export async function savePinterestProfileAction(_: FormState, form: FormData): 
 export async function saveSettingsAction(_: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
   for (const key of Object.keys(SETTING_DEFAULTS) as SettingKey[]) {
-    if (key === "pinterest_username" || key === "pinterest_profile") continue;
+    if (key === "pinterest_username" || key === "pinterest_profile" || CODE_KEYS.has(key)) continue;
     if (!form.has(key)) continue;
     const value = str(form, key).slice(0, 2000);
     if (key.endsWith("_image") && !imagePath.safeParse(value).success) continue;

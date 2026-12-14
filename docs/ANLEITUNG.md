@@ -32,9 +32,8 @@ Nichts erscheint öffentlich, bevor du auf „Veröffentlichen“ klickst.
 
 ## Einmal am Anfang
 
-Unter **„Einstellungen“**:
-- Angaben für das Impressum eintragen (vorher nicht online gehen!)
-- „Amazon-Partnerprogramm“ auf **Ja**, wenn du dort mitmachst
-- Wenn du magst: ein eigenes großes Titelfoto und ein Foto von dir
+- Angaben für das Impressum stehen im Code in `src/content/impressum.ts` (vorher nicht online gehen!).
+  Dort auch `legal_amazon_partner: "ja"` eintragen, wenn du beim Amazon-Partnerprogramm mitmachst.
+- Unter **„Einstellungen“**, wenn du magst: ein eigenes großes Titelfoto und ein Foto von dir
 
 Beim ersten Abruf kommen alle aktuellen Pins auf einmal als Entwürfe an. Du musst sie nicht alle bearbeiten.
